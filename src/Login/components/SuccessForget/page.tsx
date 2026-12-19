@@ -8,8 +8,8 @@ function SuccessForget({ setStep }: any) {
     useEffect(() => {
         const timer = setTimeout(() => {
             toast.success(
-                <div  className="text-right">
-                    
+                <div className="text-right">
+
                     <button
                         onClick={() => {
                             setStep(5);
@@ -40,9 +40,7 @@ function SuccessForget({ setStep }: any) {
     return (
         <div
             className="w-full fixed min-h-screen flex flex-col items-center justify-center  overflow-hidden"
-            style={{
-                background: "linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #06846F 40%, #54BEE8 100%)"
-            }}
+          
         >
             <ToastContainer
                 position="top-center"
@@ -60,7 +58,6 @@ function SuccessForget({ setStep }: any) {
                     </button>
                     قبلا ثبت‌نام کرده‌ای؟
                 </div>
-                <h1 className="text-2xl font-bold text-gray-800">تسک منیجر</h1>
             </div>
 
             <div className="bg-white translate-y-[-50%] rounded-2xl shadow-2xl p-4 w-full max-w-lg z-20">

@@ -1,4 +1,6 @@
 import React from 'react'
+import { useLocation } from 'react-router-dom';
+import Login from '../../Login/page';
 
 interface RootLayoutProps {
     children: React.ReactNode;
@@ -6,12 +8,24 @@ interface RootLayoutProps {
 
 
 export default function RootLayout({ children }: RootLayoutProps) {
-
+    const location = useLocation();
     return (
         <div className="flex min-h-screen flex-col">
-            header
-            <main className="flex-1">{children}</main>
-            footer
+
+            {location.pathname === '/login' ? (
+                <>
+                    <Login />
+
+                </>
+            ) : (
+                <>
+                    header
+                    <main className='flex-1' >{children}</main>
+                    footer
+                </>)}
+
+
+
         </div>
     )
 }

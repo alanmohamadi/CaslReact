@@ -99,9 +99,7 @@ function Register({ setStep, setFormData, Data, Step }: any) {
     return (
         <div
             className="w-full min-h-screen flex flex-col items-center justify-center fixed overflow-hidden"
-            style={{
-                background: "linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #06846F 40%, #54BEE8 100%)"
-            }}
+    
         >
             <ToastContainer position="top-center" rtl={true} />
             
@@ -115,12 +113,11 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                     </button>
                     قبلا ثبت‌نام کرده‌ای؟
                 </div>
-                <h1 className="text-2xl font-bold text-gray-800">تسک منیجر</h1>
             </div>
 
             <div className="bg-white translate-y-[-20%]  rounded-2xl shadow-2xl p-4 w-full max-w-lg z-20">
                 <div className="text-center mb-3">
-                    <h2 dir="rtl" className="text-2xl font-bold text-gray-800">به ثبت نام تسک منیجر خوش آمدید</h2>
+                    <h2 dir="rtl" className="text-2xl font-bold text-gray-800">به ثبت نام خوش آمدید</h2>
                 </div>
 
                 <Formik

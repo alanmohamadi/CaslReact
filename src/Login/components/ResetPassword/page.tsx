@@ -60,9 +60,7 @@ function ResetPassword({ setStep, Data, setFormData }: any) {
     return (
         <div
             className="w-full min-h-screen flex flex-col items-center justify-center fixed overflow-hidden"
-            style={{
-                background: "linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #06846F 40%, #54BEE8 100%)"
-            }}
+     
         >
             <ToastContainer position="top-center" rtl={true} />
 

@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-function LoginForm({ setStep, setFormData, Data}: any) {
+function LoginForm({ setStep, setFormData, Data }: any) {
 
     const initialValues = {
         name: Data?.name || "",
@@ -22,11 +22,11 @@ function LoginForm({ setStep, setFormData, Data}: any) {
 
     const handleSubmit = (values: any) => {
         const users = JSON.parse(localStorage.getItem("users") || "[]");
-        
+
         const foundUser = users.find(
             (user: any) => user.name === values.name && user.password === values.password
         );
-        
+
         if (!foundUser) {
             toast.error(" نام کاربری یا رمز عبور اشتباه است!", {
                 position: "top-center",
@@ -35,21 +35,21 @@ function LoginForm({ setStep, setFormData, Data}: any) {
             });
             return;
         }
-        
+
         const userData = {
             ...foundUser,
             loggedIn: true,
         };
-        
+
         setFormData(userData);
         localStorage.setItem("user", JSON.stringify(userData));
-        
+
         toast.success(" با موفقیت وارد شدید!", {
             position: "top-center",
             rtl: true,
             autoClose: 1500,
         });
-        
+
         setTimeout(() => {
             window.location.href = "/";
         }, 1500);
@@ -57,13 +57,9 @@ function LoginForm({ setStep, setFormData, Data}: any) {
 
     return (
         <div
-            className="w-full  min-h-screen flex flex-col items-center justify-center fixed overflow-hidden"
-            style={{
-                background: "linear-gradient(175deg, #ffffff 0%, #ffffff 45%, #06846F 40%, #54BEE8 100%)"
-            }}
-        >
+            className="w-full  bg-[#1e454c] min-h-screen flex flex-col items-center justify-center fixed overflow-hidden">
             <ToastContainer position="top-center" rtl={true} />
-            
+
             <div className="absolute top-0 left-0 right-0 flex justify-between items-center px-8 py-6 z-10">
                 <div className="text-gray-600 flex items-center justify-center gap-2">
                     <button
@@ -74,12 +70,11 @@ function LoginForm({ setStep, setFormData, Data}: any) {
                     </button>
                     ثبت‌نام نکردی؟{" "}
                 </div>
-                <h1 className="text-2xl font-bold text-gray-800">تسک منیجر</h1>
             </div>
 
             <div className="bg-white  translate-y-[-20%] rounded-2xl shadow-2xl p-4 w-full max-w-xl z-20">
                 <div className="text-center mb-3">
-                    <h2 dir="rtl" className="text-2xl font-bold text-gray-800">به تسک منیجر خوش برگشتی :)</h2>
+                    <h2 dir="rtl" className="text-2xl font-bold text-gray-800">caslTask </h2>
                 </div>
 
                 <Formik
@@ -128,7 +123,7 @@ function LoginForm({ setStep, setFormData, Data}: any) {
                         </button>
                     </Form>
                 </Formik>
-                
+
                 <div className="text-gray-600 flex items-center justify-center mt-3 gap-2">
                     <button
                         onClick={() => setStep(2)}
