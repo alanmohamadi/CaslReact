@@ -1,4 +1,3 @@
-"use client";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { toast, ToastContainer } from "react-toastify";
@@ -38,6 +37,7 @@ function LoginForm({ setStep, setFormData, Data }: any) {
 
         const userData = {
             ...foundUser,
+            role: foundUser.role || "user",
             loggedIn: true,
         };
 

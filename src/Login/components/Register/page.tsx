@@ -1,4 +1,3 @@
-"use client";
 
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useState } from "react";
@@ -32,11 +31,11 @@ function Register({ setStep, setFormData, Data, Step }: any) {
     const handleOpenModal = () => {
         setIsModalOpen(true);
     };
-    
+
     const handleCloseModal = () => {
         setIsModalOpen(false);
     };
-    
+
     const handleSubmit = (values: any) => {
 
         if (!isChecked) {
@@ -46,11 +45,11 @@ function Register({ setStep, setFormData, Data, Step }: any) {
             });
             return;
         }
-        
+
         const existingUsers = JSON.parse(localStorage.getItem("users") || "[]");
-        
+
         const emailExists = existingUsers.some((user: any) => user.email === values.email);
-        
+
         if (emailExists) {
             toast.error(" این ایمیل قبلاً ثبت شده است!", {
                 position: "top-center",
@@ -58,9 +57,9 @@ function Register({ setStep, setFormData, Data, Step }: any) {
             });
             return;
         }
-        
+
         const nameExists = existingUsers.some((user: any) => user.name === values.name);
-        
+
         if (nameExists) {
             toast.error(" این نام کاربری قبلاً ثبت شده است!", {
                 position: "top-center",
@@ -68,29 +67,30 @@ function Register({ setStep, setFormData, Data, Step }: any) {
             });
             return;
         }
-        
+
         const newUser = {
             id: Date.now(),
             name: values.name,
             email: values.email,
             password: values.password,
+            role: "user",
             loggedIn: true,
             createdAt: new Date().toISOString(),
         };
-        
+
         const updatedUsers = [...existingUsers, newUser];
         localStorage.setItem("users", JSON.stringify(updatedUsers));
-        
+
         localStorage.setItem("user", JSON.stringify(newUser));
-        
+
         setFormData(newUser);
-        
+
         toast.success(" ثبت‌نام با موفقیت انجام شد!", {
             position: "top-center",
             rtl: true,
             autoClose: 1500,
         });
-        
+
         setTimeout(() => {
             window.location.href = "/";
         }, 1500);
@@ -99,10 +99,10 @@ function Register({ setStep, setFormData, Data, Step }: any) {
     return (
         <div
             className="w-full min-h-screen flex flex-col items-center justify-center fixed overflow-hidden"
-    
+
         >
             <ToastContainer position="top-center" rtl={true} />
-            
+
             <div className="absolute top-0 left-0 right-0 flex justify-between items-center px-8 py-6 z-10">
                 <div className="text-gray-600 flex items-center justify-center gap-2">
                     <button
@@ -136,7 +136,7 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                             />
                             <ErrorMessage name="name" component="div" className="text-red-500 text-sm mt-1 text-right" />
                         </div>
-                        
+
                         <div>
                             <label className="block text-sm text-right text-gray-700 font-medium mb-1">ایمیل</label>
                             <Field
@@ -146,7 +146,7 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                             />
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm mt-1 text-right" />
                         </div>
-                        
+
                         <div>
                             <label className="block text-right text-gray-700 font-medium mb-1">رمز عبور</label>
                             <Field
@@ -165,8 +165,8 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                                     قوانین و مقررات
                                 </span>
                             </p>
-                            <input 
-                                type="checkbox" 
+                            <input
+                                type="checkbox"
                                 checked={isChecked}
                                 onChange={(e) => setIsChecked(e.target.checked)}
                                 className="cursor-pointer"
@@ -198,13 +198,13 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                                     قوانین و مقررات
                                 </p>
                             </div>
-                            
+
                             <div className="mt-3">
                                 <p className="text-right text-[13.5px] font-bold  ">
                                     لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد.
                                 </p>
                             </div>
-                            
+
                             <ul dir="rtl" className="p-3 flex flex-col list-disc font-bold text-[13.5px] gap-3 text-right">
                                 <li>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است.</li>
                                 <li>و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده.</li>
@@ -212,8 +212,8 @@ function Register({ setStep, setFormData, Data, Step }: any) {
                                 <li>در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی.</li>
                                 <li>جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.</li>
                             </ul>
-                            
-                         
+
+
                         </div>
                     </div>
                 </div>

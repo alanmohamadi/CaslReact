@@ -1,5 +1,4 @@
 
-"use client";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 

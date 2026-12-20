@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@casl/ability": "^7.1.4",
+    "@casl/react": "^7.1.1",
     "@tailwindcss/vite": "^4.3.3",
     "formik": "^2.4.9",
     "react": "^19.2.8",
