@@ -1,40 +1,12 @@
-// import { Route, Routes } from "react-router-dom";
-// import RootLayout from "./components/partial/mainLayout";
-// import Login from "./Login/page";
-
-// function App() {
-
-//   return (
-//     <RootLayout>
-//       <Routes>
-
-//         <Route path="/Login" element={<Login/>}/>
-
-//       </Routes>
-//     </RootLayout>
-//   )
-// }
-
-// export default App;
-
-
-
-
-
 import { useEffect, useMemo, useState } from "react";
 import {
   Routes,
   Route
 } from "react-router-dom";
-
 import { AbilityProvider } from "@casl/react";
-
 import { defineAbilityFor } from "./permissions/ability";
 import ProtectedRoute from "./permissions/ProtectedRoute";
-
 import Login from "./Login/page";
-
-
 import RootLayout from "./components/partial/mainLayout";
 import Dashboard from "./dashboard/page";
 import UsersPage from "./userPage/page";
@@ -80,10 +52,10 @@ function App() {
           />
 
           <Route path="/reports" element={
-              <ProtectedRoute subject="Reports">
-                <ReportsPage />
-              </ProtectedRoute>
-            }
+            <ProtectedRoute subject="Reports">
+              <ReportsPage />
+            </ProtectedRoute>
+          }
           />
 
         </Route>
